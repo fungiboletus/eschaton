@@ -14,7 +14,7 @@ use crate::machine::{Machine, Rand};
 use crate::matcher::eschaton_detector;
 use rand::SeedableRng;
 
-/// CHIP-8 emulator.
+/// Eschaton
 #[derive(Parser)]
 struct Args {
     /// RNG seed. If not provided, a random seed is drawn from OS entropy.
