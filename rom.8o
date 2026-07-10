@@ -1,0 +1,66 @@
+:macro noise_sprite {
+    v0 := random 0xFF
+		v1 := random 0xFF
+		v2 := random 0xFF
+		v3 := random 0xFF
+		v4 := random 0xFF
+		v5 := random 0xFF
+		v6 := random 0xFF
+		v7 := random 0xFF
+		v8 := random 0xFF
+		v9 := random 0xFF
+		va := random 0xFF
+		vb := random 0xFF
+		vc := random 0xFF
+		vd := random 0xFF
+		ve := random 0xFF
+		vf := random 0xFF
+		
+		i := noise_sprite_buffer
+		save vf		
+		i := noise_sprite_buffer
+}
+
+:macro two_lines_noise_sprite {
+    v0 := random 0xFF
+		v1 := random 0xFF
+		v2 := random 0xFF
+		v3 := random 0xFF
+		i := noise_sprite_buffer
+		save v3		
+		i := noise_sprite_buffer
+}
+
+:macro row START_COL {
+    noise_sprite
+		v0 := START_COL
+		v1 := 0
+		sprite v0 v1 15
+		
+		noise_sprite
+		v0 := START_COL
+		v1 := 15
+		sprite v0 v1 15
+		
+		two_lines_noise_sprite
+		v0 := START_COL
+		v1 := 30
+		sprite v0 v1 2
+}
+
+: main
+  loop
+	  row 0
+		row 8
+		row 16
+		row 24
+		row 32
+		row 40
+		row 48
+		row 56
+  again
+
+
+
+: noise_sprite_buffer
+	0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF

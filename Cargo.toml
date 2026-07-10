@@ -1,0 +1,12 @@
+[package]
+name = "eschaton"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+color-eyre = "0.6.5"
+ndarray = "0.17.2"
+rand = { version = "0.10.2", features = ["chacha"] }
+rand_seeder = "0.5.0"
+tokio = { version = "1.52.3", features = ["time", "macros", "rt-multi-thread"] }
