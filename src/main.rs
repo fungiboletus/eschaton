@@ -17,7 +17,7 @@ use rand::SeedableRng;
 /// Eschaton
 #[derive(Parser)]
 struct Args {
-    /// RNG seed. If not provided, a random seed is drawn from OS entropy.
+    /// You can provide a seed if you wish.
     #[arg(short = 's', long)]
     seed: Option<String>,
 
@@ -25,7 +25,7 @@ struct Args {
     #[arg(short = 'r', long, default_value_t = 60)]
     screen_refresh_rate: u32,
 
-    /// CPU clock rate in Hz (instructions per second).
+    /// CPU clock rate in Hz.
     #[arg(short = 'c', long, default_value_t = 700)]
     cpu_clock_rate: u32,
 }
