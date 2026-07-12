@@ -37,7 +37,7 @@ async fn main() -> color_eyre::Result<()> {
     let mut machine = init_machine(&args)?;
 
     run(&mut machine, args.cpu_clock_rate, args.screen_refresh_rate).await?;
-    eprintln!("Prout!");
+    eprint!("{}", include_str!("../eschaton.txt"));
     Ok(())
 }
 
